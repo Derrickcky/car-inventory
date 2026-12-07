@@ -494,25 +494,19 @@ footer {
     <p>&copy; 2026 APEX Auto Collection.</p>
 </footer>
 
-<script>
+<script type="module">
 
-const vehicles = [
-    {
-        id: "2024-corvette-z06",
-        year: 2024,
-        make: "Chevrolet",
-        model: "Corvette",
-        trim: "Z06",
-        price: null,
-        mileage: null,
-        color: "Cacti Green",
-        engine: "5.5L LT6 V8",
-        horsepower: "670 HP",
-        transmission: "8-Speed DCT",
-        status: "Available",
-        image: "images/z06-front.jpg"
-    }
-];
+const response = await fetch("inventory.json", {
+    cache: "no-store"
+});
+
+if (!response.ok) {
+    document.getElementById("vehicle-grid").textContent =
+        "Unable to load inventory. Please refresh the page.";
+    throw new Error("Failed to load inventory");
+}
+
+const vehicles = await response.json();
 
 const filterIds = [
     "search", "make", "model", "year",
