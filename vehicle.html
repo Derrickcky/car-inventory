@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2024 Corvette Z06 | APEX Auto Collection</title>
+<title>Vehicle Details | APEX Auto Collection</title>
 
 <style>
 :root {
@@ -14,9 +15,7 @@
     --muted: #a5a5a5;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -25,96 +24,86 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
-}
+a { color: inherit; text-decoration: none; }
 
-button {
-    cursor: pointer;
-    font-family: inherit;
-}
+button, a { -webkit-tap-highlight-color: transparent; }
+
+button { cursor: pointer; font: inherit; }
 
 header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-    padding: 25px 6%;
     background: #111;
     border-bottom: 1px solid var(--border);
 }
 
-.logo {
+.navbar {
+    width: 88%;
+    max-width: 1600px;
+    margin: auto;
+    min-height: 90px;
     display: flex;
-    align-items: baseline;
-    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
 }
 
-.logo-main {
-    font-size: 36px;
+.logo {
+    font-size: 38px;
     font-weight: 900;
     font-style: italic;
-    letter-spacing: -3px;
+    letter-spacing: -2px;
 }
 
-.logo-main span {
-    color: var(--accent);
-}
+.logo span { color: var(--accent); }
 
-.logo-sub {
+.logo small {
     font-size: 10px;
+    font-style: normal;
     letter-spacing: 4px;
+    margin-left: 10px;
 }
 
 nav {
     display: flex;
     gap: 28px;
-}
-
-nav a {
     font-size: 14px;
 }
 
-nav a:hover,
-nav a.active {
+nav a:hover, nav .active {
     color: var(--accent);
 }
 
-.seller {
+.private-label {
     color: var(--muted);
     font-size: 12px;
 }
 
 .container {
-    max-width: 1800px;
+    width: 88%;
+    max-width: 1600px;
     margin: auto;
-    padding: 35px 6% 80px;
+    padding: 45px 0 80px;
 }
 
 .breadcrumb {
     color: var(--muted);
     font-size: 13px;
-    margin-bottom: 35px;
-}
-
-.breadcrumb a:hover {
-    color: var(--accent);
+    margin-bottom: 30px;
 }
 
 .eyebrow {
     color: var(--accent);
     font-size: 12px;
-    letter-spacing: 4px;
     font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
 }
 
-.vehicle-heading h1 {
-    font-size: clamp(34px, 5vw, 65px);
+h1 {
+    font-size: clamp(32px, 4.4vw, 68px);
     font-style: italic;
-    line-height: 1.1;
-    letter-spacing: -2px;
-    margin: 15px 0;
+    text-transform: uppercase;
+    letter-spacing: -1.5px;
+    margin: 18px 0;
 }
 
 .subtitle {
@@ -128,21 +117,21 @@ nav a.active {
 
 .status {
     background: var(--accent);
-    color: #111;
-    padding: 8px 13px;
-    font-size: 11px;
+    color: black;
+    font-size: 12px;
     font-weight: bold;
-    letter-spacing: 1px;
+    padding: 9px 15px;
+    text-transform: uppercase;
 }
 
-.vehicle-layout {
+.vehicle-grid {
     display: grid;
     grid-template-columns: 1.65fr 1fr;
     gap: 35px;
     align-items: start;
 }
 
-.main-image {
+.gallery-main {
     position: relative;
     background: #181818;
     border: 1px solid var(--border);
@@ -150,107 +139,107 @@ nav a.active {
     overflow: hidden;
 }
 
-.main-image img {
+.gallery-main img {
     width: 100%;
     height: 100%;
     object-fit: contain;
     cursor: zoom-in;
 }
 
-.gallery-arrow {
+.arrow {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: rgba(0,0,0,.75);
-    color: white;
-    border: 1px solid #666;
-    width: 42px;
-    height: 48px;
-    font-size: 25px;
-}
-
-.gallery-arrow:hover {
-    color: var(--accent);
-}
-
-.previous {
-    left: 12px;
-}
-
-.next {
-    right: 12px;
-}
-
-.image-counter {
-    position: absolute;
-    bottom: 15px;
-    right: 15px;
-    background: rgba(0,0,0,.8);
-    padding: 8px 12px;
-    font-size: 12px;
-}
-
-.expand {
-    position: absolute;
-    bottom: 15px;
-    left: 15px;
     background: rgba(0,0,0,.8);
     color: white;
     border: 1px solid #555;
-    padding: 9px 13px;
+    padding: 12px 16px;
+    font-size: 22px;
+}
+
+.prev { left: 12px; }
+.next { right: 12px; }
+
+.fullscreen {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    background: #111;
+    color: white;
+    border: 1px solid #555;
+    padding: 10px 15px;
     font-size: 11px;
 }
 
+.counter {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: #111;
+    padding: 9px 14px;
+    font-size: 12px;
+}
+
 .thumbnails {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0,1fr));
+    display: flex;
     gap: 12px;
+    overflow-x: auto;
     margin-top: 15px;
 }
 
-.thumbnail {
+.thumbnails button {
+    padding: 0;
     background: #181818;
     border: 2px solid transparent;
-    padding: 0;
-    overflow: hidden;
+    flex: 0 0 23%;
     aspect-ratio: 4 / 3;
-    opacity: .65;
+    opacity: .6;
 }
 
-.thumbnail img {
+.thumbnails img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.thumbnail.active,
-.thumbnail:hover {
+.thumbnails button.active {
     border-color: var(--accent);
     opacity: 1;
 }
 
-.purchase-panel {
+.panel {
     background: var(--panel);
     border: 1px solid var(--border);
     padding: 30px;
 }
 
-.price-label {
+.label {
     color: var(--muted);
     font-size: 12px;
     letter-spacing: 2px;
 }
 
 .price {
-    font-size: clamp(25px,3vw,38px);
+    font-size: clamp(32px, 3vw, 48px);
     font-weight: bold;
-    margin: 12px 0 25px;
+    margin: 12px 0;
+}
+
+.msrp {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.savings {
+    color: var(--accent);
+    font-size: 13px;
+    margin-bottom: 25px;
 }
 
 .spec-row {
     display: flex;
     justify-content: space-between;
-    align-items: center;
     gap: 20px;
     padding: 15px 0;
     border-top: 1px solid var(--border);
@@ -263,158 +252,147 @@ nav a.active {
 
 .spec-row span:last-child {
     text-align: right;
+    overflow-wrap: anywhere;
 }
 
-.primary-button {
+.primary-btn, .secondary-btn {
     display: block;
-    width: 100%;
-    padding: 17px;
-    margin-top: 25px;
-    background: var(--accent);
-    color: #111;
     text-align: center;
+    padding: 17px;
+    margin-top: 12px;
     font-size: 13px;
     font-weight: bold;
-    border: none;
 }
 
-.primary-button:hover {
-    background: #b3e65c;
+.primary-btn {
+    background: var(--accent);
+    color: black;
 }
 
-.secondary-button {
-    display: block;
-    width: 100%;
-    padding: 16px;
-    margin-top: 12px;
-    background: transparent;
-    color: white;
-    text-align: center;
+.secondary-btn {
     border: 1px solid #555;
-    font-size: 13px;
+    color: white;
 }
 
-.secondary-button:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-}
+.primary-btn:hover { background: #b1ed49; }
+.secondary-btn:hover { border-color: var(--accent); }
 
-.private-note {
-    color: var(--muted);
+.disclaimer {
     font-size: 12px;
-    line-height: 1.7;
-    margin-top: 20px;
-}
-
-.highlights {
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-    margin-top: 45px;
-    border: 1px solid var(--border);
-    background: var(--panel);
-}
-
-.highlight {
-    padding: 30px 15px;
-    text-align: center;
-    border-right: 1px solid var(--border);
-}
-
-.highlight:last-child {
-    border-right: none;
-}
-
-.highlight strong {
-    display: block;
-    color: var(--accent);
-    font-size: 30px;
-    font-style: italic;
-}
-
-.highlight span {
-    display: block;
-    margin-top: 10px;
-    font-size: 11px;
     color: var(--muted);
-    letter-spacing: 2px;
+    line-height: 1.7;
+    margin-top: 22px;
 }
 
-.content-section {
+.section {
     margin-top: 55px;
 }
 
-.section-title {
-    font-size: 25px;
+.section h2 {
+    font-size: 26px;
+    text-transform: uppercase;
     letter-spacing: 1px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 20px;
+    margin-bottom: 25px;
 }
 
-.section-title::before {
-    content: "/";
+.section h2::before {
+    content: "/ ";
     color: var(--accent);
-    margin-right: 14px;
 }
 
 .description {
-    color: #bcbcbc;
-    font-size: 15px;
+    color: #ccc;
     line-height: 1.9;
-    max-width: 1000px;
-}
-
-.spec-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 15px;
-}
-
-.spec-box {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 22px;
-}
-
-.spec-label {
-    color: var(--muted);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 12px;
-}
-
-.spec-value {
     font-size: 16px;
 }
 
-.condition-box {
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 24px 15px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    color: var(--accent);
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.option-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--panel);
+}
+
+.option-table td {
+    padding: 19px 22px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.option-table td:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.total-row {
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.equipment-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 17px;
+    color: #ddd;
+    font-size: 14px;
+}
+
+.equipment-item::before {
+    content: "✓";
+    color: var(--accent);
+    margin-right: 12px;
+}
+
+.build-sheet {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
     background: var(--panel);
     border: 1px solid var(--border);
     padding: 25px;
-    color: #bcbcbc;
-    line-height: 1.8;
 }
 
-.contact-section {
-    margin-top: 55px;
-    padding: 40px;
-    background: linear-gradient(110deg,#232820,#191b1c);
-    border: 1px solid var(--border);
+.build-sheet img {
+    width: 100%;
+    cursor: zoom-in;
 }
 
-.contact-section h2 {
-    font-size: 32px;
-    font-style: italic;
-    margin-top: 0;
-}
-
-.contact-section p {
+.build-sheet p {
     color: var(--muted);
-    line-height: 1.7;
-}
-
-.contact-section .primary-button {
-    max-width: 280px;
+    line-height: 1.8;
 }
 
 footer {
@@ -422,7 +400,7 @@ footer {
     border-top: 1px solid var(--border);
     color: var(--muted);
     font-size: 12px;
-    line-height: 1.8;
+    text-align: center;
 }
 
 .lightbox {
@@ -435,86 +413,58 @@ footer {
     justify-content: center;
 }
 
-.lightbox.open {
-    display: flex;
-}
+.lightbox.open { display: flex; }
 
 .lightbox img {
-    max-width: 88vw;
-    max-height: 88vh;
+    max-width: 90vw;
+    max-height: 90vh;
     object-fit: contain;
 }
 
 .close-lightbox {
     position: absolute;
-    top: 20px;
-    right: 25px;
-    background: transparent;
-    border: none;
-    color: white;
-    font-size: 40px;
-}
-
-.lightbox .previous {
-    left: 20px;
-}
-
-.lightbox .next {
+    top: 15px;
     right: 20px;
+    background: #222;
+    border: 1px solid #555;
+    color: white;
+    font-size: 25px;
+    padding: 8px 15px;
+    z-index: 1;
 }
 
-@media (max-width: 1000px) {
-    .vehicle-layout {
+[hidden] { display: none !important; }
+
+@media (max-width: 900px) {
+    .vehicle-grid,
+    .build-sheet {
         grid-template-columns: 1fr;
     }
 
-    .seller {
-        display: none;
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
     }
-}
 
-@media (max-width: 700px) {
-    header {
-        flex-direction: column;
-        padding: 20px;
+    .private-label { display: none; }
+
+    .navbar {
+        flex-wrap: wrap;
+        padding: 20px 0;
     }
 
     nav {
-        gap: 22px;
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
     }
+}
 
-    .container {
-        padding: 25px 5% 50px;
-    }
-
-    .highlights {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .highlight {
-        border: 1px solid var(--border);
-    }
-
-    .spec-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .purchase-panel {
-        padding: 22px;
-    }
-
-    .contact-section {
-        padding: 25px;
-    }
-
-    .gallery-arrow {
-        width: 32px;
-        height: 40px;
-    }
-
-    .lightbox img {
-        max-width: 100vw;
-    }
+@media (max-width: 550px) {
+    .container { width: 92%; }
+    .equipment-grid { grid-template-columns: 1fr; }
+    .panel { padding: 20px; }
+    .logo small { letter-spacing: 2px; }
+    .option-table td { padding: 15px 10px; }
 }
 </style>
 </head>
@@ -522,583 +472,516 @@ footer {
 <body>
 
 <header>
+    <div class="navbar">
+        <a class="logo" href="index.html">
+            APE<span>X</span>
+            <small>AUTO COLLECTION</small>
+        </a>
 
-    <a href="index.html" class="logo">
-        <div class="logo-main">APE<span>X</span></div>
-        <div class="logo-sub">AUTO COLLECTION</div>
-    </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="inventory.html" class="active">Inventory</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="inventory.html" class="active">Inventory</a>
-        <a href="index.html#about">About</a>
-        <a href="index.html#contact">Contact</a>
-    </nav>
-
-    <div class="seller">PRIVATE SELLER</div>
-
+        <div class="private-label">PRIVATE SELLER</div>
+    </div>
 </header>
 
 <main class="container">
 
     <div class="breadcrumb">
-        <a href="index.html">Home</a>
-        /
-        <a href="inventory.html">Inventory</a>
-        /
-        Corvette Z06
+        <a href="index.html">Home</a> /
+        <a href="inventory.html">Inventory</a> /
+        Vehicle Details
     </div>
 
-    <section class="vehicle-heading">
+    <p id="loading">Loading vehicle information...</p>
 
-        <div class="eyebrow">
-            APEX / PERFORMANCE COLLECTION
-        </div>
+    <div id="vehicleContent" hidden>
 
-        <h1>2024 CHEVROLET CORVETTE Z06.</h1>
+        <div class="eyebrow">APEX / PERFORMANCE COLLECTION</div>
+
+        <h1 id="vehicleTitle"></h1>
 
         <div class="subtitle">
-            <span class="status">AVAILABLE</span>
-            <span>Cacti Green</span>
-            <span>|</span>
-            <span>Southern California</span>
+            <span class="status" id="vehicleStatus"></span>
+            <span id="vehicleColor"></span>
+            <span id="vehicleLocation"></span>
         </div>
 
-    </section>
+        <div class="vehicle-grid">
 
-    <div class="vehicle-layout">
+            <div>
+                <div class="gallery-main">
+                    <img id="mainPhoto" alt="Vehicle photo">
 
-        <section class="gallery">
+                    <button class="arrow prev" id="prevPhoto"
+                        aria-label="Previous photo">❮</button>
 
-            <div class="main-image">
+                    <button class="arrow next" id="nextPhoto"
+                        aria-label="Next photo">❯</button>
 
-                <img id="main-photo"
-                     src="images/z06-front.jpg"
-                     alt="2024 Chevrolet Corvette Z06">
+                    <button class="fullscreen" id="fullScreen">
+                        FULL SCREEN
+                    </button>
 
-                <button class="gallery-arrow previous"
-                        id="prev"
-                        aria-label="Previous photo">
-                    &#10094;
-                </button>
-
-                <button class="gallery-arrow next"
-                        id="next"
-                        aria-label="Next photo">
-                    &#10095;
-                </button>
-
-                <button class="expand" id="expand">
-                    FULL SCREEN
-                </button>
-
-                <div class="image-counter" id="counter">
-                    1 / 3
+                    <span class="counter" id="photoCounter"></span>
                 </div>
 
+                <div class="thumbnails" id="thumbnails"></div>
             </div>
 
-            <div class="thumbnails" id="thumbnails"></div>
+            <aside class="panel">
 
+                <div class="label">ASKING PRICE</div>
+
+                <div class="price" id="vehiclePrice"></div>
+
+                <div class="msrp" id="vehicleMsrp"></div>
+
+                <div class="savings" id="vehicleSavings"></div>
+
+                <div id="vehicleSpecs"></div>
+
+                <a class="primary-btn" href="index.html#contact">
+                    CONTACT OWNER →
+                </a>
+
+                <a class="secondary-btn" href="inventory.html">
+                    ← BACK TO INVENTORY
+                </a>
+
+                <p class="disclaimer">
+                    Private party vehicle listing. Contact the owner
+                    directly for vehicle information, availability
+                    and viewing arrangements.
+                </p>
+
+            </aside>
+
+        </div>
+
+        <div class="stats" id="performanceStats"></div>
+
+        <section class="section">
+            <h2>Vehicle Overview</h2>
+            <p class="description" id="vehicleDescription"></p>
         </section>
 
-        <aside class="purchase-panel">
+        <section class="section" id="optionsSection">
+            <h2>Factory Options</h2>
 
-            <div class="price-label">ASKING PRICE</div>
+            <table class="option-table">
+                <tbody id="factoryOptions"></tbody>
+            </table>
+        </section>
 
-            <div class="price">Price on Request</div>
+        <section class="section" id="equipmentSection">
+            <h2>Features & Equipment</h2>
+            <div class="equipment-grid" id="equipment"></div>
+        </section>
 
-            <div class="spec-row">
-                <span>Year</span>
-                <span>2024</span>
+        <section class="section" id="buildSheetSection">
+            <h2>Vehicle Build Sheet</h2>
+
+            <div class="build-sheet">
+                <img id="buildSheetImage"
+                     alt="Vehicle factory build sheet">
+
+                <div>
+                    <div class="eyebrow">
+                        FACTORY SPECIFICATIONS
+                    </div>
+
+                    <h3>Explore the original configuration.</h3>
+
+                    <p>
+                        View the reported factory options,
+                        equipment and original MSRP.
+                        This informational build sheet is not
+                        an official Monroney window sticker.
+                    </p>
+
+                    <button class="primary-btn"
+                            id="viewBuildSheet"
+                            style="border:0;width:100%;">
+                        VIEW FULL BUILD SHEET →
+                    </button>
+
+                    <a class="secondary-btn"
+                       id="downloadBuildSheet"
+                       download>
+                        DOWNLOAD BUILD SHEET
+                    </a>
+                </div>
             </div>
+        </section>
 
-            <div class="spec-row">
-                <span>Make</span>
-                <span>Chevrolet</span>
-            </div>
+        <section class="section">
+            <h2>Vehicle History</h2>
 
-            <div class="spec-row">
-                <span>Model</span>
-                <span>Corvette Z06</span>
-            </div>
+            <div class="panel" id="vehicleHistory"></div>
 
-            <div class="spec-row">
-                <span>Mileage</span>
-                <span>Contact Owner</span>
-            </div>
-
-            <div class="spec-row">
-                <span>Exterior</span>
-                <span>Cacti Green</span>
-            </div>
-
-            <div class="spec-row">
-                <span>Engine</span>
-                <span>5.5L LT6 V8</span>
-            </div>
-
-            <div class="spec-row">
-                <span>Transmission</span>
-                <span>8-Speed DCT</span>
-            </div>
-
-            <div class="spec-row">
-                <span>Drivetrain</span>
-                <span>Rear-Wheel Drive</span>
-            </div>
-
-            <a class="primary-button"
-               href="index.html#contact">
-                CONTACT OWNER &rarr;
-            </a>
-
-            <a class="secondary-button"
-               href="inventory.html">
-                &larr; BACK TO INVENTORY
-            </a>
-
-            <p class="private-note">
-                Private party vehicle listing.
-                Contact the owner directly for vehicle
-                information, availability and viewing arrangements.
+            <p class="disclaimer">
+                Factory specifications describe the original
+                configuration. Current condition, installed equipment
+                and vehicle history should be independently verified.
             </p>
-
-        </aside>
+        </section>
 
     </div>
-
-    <section class="highlights">
-
-        <div class="highlight">
-            <strong>670</strong>
-            <span>HORSEPOWER</span>
-        </div>
-
-        <div class="highlight">
-            <strong>5.5L</strong>
-            <span>LT6 V8 ENGINE</span>
-        </div>
-
-        <div class="highlight">
-            <strong>8,600</strong>
-            <span>RPM REDLINE</span>
-        </div>
-
-        <div class="highlight">
-            <strong>8-DCT</strong>
-            <span>TRANSMISSION</span>
-        </div>
-
-    </section>
-
-    <section class="content-section">
-
-        <h2 class="section-title">VEHICLE OVERVIEW</h2>
-
-        <div class="description">
-
-            <p>
-                The 2024 Chevrolet Corvette Z06 represents
-                a remarkable chapter in American performance
-                engineering. Powered by the naturally aspirated
-                5.5-liter LT6 flat-plane crank V8, the Z06
-                delivers 670 horsepower and a distinctive
-                high-revving driving experience.
-            </p>
-
-            <p>
-                Finished in Cacti Green, this Corvette Z06
-                combines distinctive styling with a mid-engine
-                platform and track-inspired performance.
-            </p>
-
-            <p>
-                This vehicle is presented as part of a private
-                automotive collection in Southern California.
-                Interested buyers are welcome to contact the
-                owner for additional information and viewing
-                arrangements.
-            </p>
-
-        </div>
-
-    </section>
-
-    <section class="content-section">
-
-        <h2 class="section-title">
-            VEHICLE SPECIFICATIONS
-        </h2>
-
-        <div class="spec-grid">
-
-            <div class="spec-box">
-                <div class="spec-label">Model Year</div>
-                <div class="spec-value">2024</div>
-            </div>
-
-            <div class="spec-box">
-                <div class="spec-label">Manufacturer</div>
-                <div class="spec-value">Chevrolet</div>
-            </div>
-
-            <div class="spec-box">
-                <div class="spec-label">Model</div>
-                <div class="spec-value">Corvette Z06</div>
-            </div>
-
-            <div class="spec-box">
-                <div class="spec-label">Engine</div>
-                <div class="spec-value">5.5L LT6 V8</div>
-            </div>
-
-            <div class="spec-box">
-                <div class="spec-label">Horsepower</div>
-                <div class="spec-value">670 HP</div>
-            </div>
-
-            <div class="spec-box">
-                <div class="spec-label">Torque</div>
-                <div class="spec-value">460 lb-ft</div>
-            </div>
-
-            <div class="spec-box">
-                <div class="spec-label">Transmission</div>
-                <div class="spec-value">8-Speed DCT</div>
-            </div>
-
-            <div class="spec-box">
-                <div class="spec-label">Drivetrain</div>
-                <div class="spec-value">RWD</div>
-            </div>
-
-            <div class="spec-box">
-                <div class="spec-label">Exterior Color</div>
-                <div class="spec-value">Cacti Green</div>
-            </div>
-
-            <div class="spec-box">
-                <div class="spec-label">Interior</div>
-                <div class="spec-value">Contact Owner</div>
-            </div>
-
-            <div class="spec-box">
-                <div class="spec-label">Mileage</div>
-                <div class="spec-value">Contact Owner</div>
-            </div>
-
-            <div class="spec-box">
-                <div class="spec-label">VIN</div>
-                <div class="spec-value">Contact Owner</div>
-            </div>
-
-        </div>
-
-    </section>
-
-    <section class="content-section">
-
-        <h2 class="section-title">
-            OPTIONS &amp; EQUIPMENT
-        </h2>
-
-        <div class="condition-box">
-            The complete factory option list and any
-            aftermarket equipment details will be
-            provided once verified by the owner.
-        </div>
-
-    </section>
-
-    <section class="content-section">
-
-        <h2 class="section-title">
-            CONDITION &amp; VEHICLE HISTORY
-        </h2>
-
-        <div class="condition-box">
-
-            <p>
-                Detailed condition information, ownership
-                history, service records and relevant
-                vehicle disclosures will be added after
-                verification.
-            </p>
-
-            <p>
-                Prospective buyers are encouraged to
-                review vehicle records and arrange an
-                independent pre-purchase inspection.
-            </p>
-
-        </div>
-
-    </section>
-
-    <section class="contact-section">
-
-        <div class="eyebrow">PRIVATE SALE</div>
-
-        <h2>INTERESTED IN THIS Z06?</h2>
-
-        <p>
-            Contact the owner directly to discuss the vehicle,
-            request additional information or arrange
-            an in-person viewing.
-        </p>
-
-        <a href="index.html#contact"
-           class="primary-button">
-            GET IN TOUCH &rarr;
-        </a>
-
-    </section>
 
 </main>
 
 <footer>
-
-    <strong>APEX AUTO COLLECTION</strong>
-
-    <p>
-        Private automotive collection |
-        Southern California
-    </p>
-
-    <p>
-        Independent private seller.
-        Not a licensed dealership.
-    </p>
-
-    <p>&copy; 2026 APEX Auto Collection.</p>
-
+    © APEX Auto Collection |
+    Private Automotive Collection |
+    Southern California
 </footer>
 
-<div class="lightbox"
-     id="lightbox"
-     role="dialog"
-     aria-modal="true"
-     aria-label="Vehicle photo viewer">
+<div class="lightbox" id="lightbox"
+     role="dialog" aria-label="Full size image">
 
-    <button class="close-lightbox"
-            id="close-lightbox"
-            aria-label="Close photo viewer">
-        &times;
-    </button>
+    <button class="close-lightbox" id="closeLightbox"
+            aria-label="Close image">×</button>
 
-    <button class="gallery-arrow previous"
-            id="lightbox-prev"
-            aria-label="Previous photo">
-        &#10094;
-    </button>
-
-    <img id="lightbox-image"
-         alt="Corvette Z06 enlarged photo">
-
-    <button class="gallery-arrow next"
-            id="lightbox-next"
-            aria-label="Next photo">
-        &#10095;
-    </button>
+    <img id="lightboxImage" alt="Enlarged vehicle image">
 
 </div>
 
 <script>
 
-const photoCandidates = [
-    "images/z06-front.jpg",
-    "images/z06-hero.jpg",
-    "images/z06-rear.jpg"
-];
+const $ = id => document.getElementById(id);
+
+const money = value =>
+    value == null
+        ? "Price on Request"
+        : new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: "USD",
+            maximumFractionDigits: 0
+        }).format(value);
+
+const display = value =>
+    value == null || value === ""
+        ? "Contact Owner"
+        : Array.isArray(value)
+            ? value.join(", ")
+            : String(value);
 
 let photos = [];
 let currentPhoto = 0;
 
-const mainPhoto =
-    document.getElementById("main-photo");
-
-const thumbnails =
-    document.getElementById("thumbnails");
-
-const counter =
-    document.getElementById("counter");
-
-const lightbox =
-    document.getElementById("lightbox");
-
-const lightboxImage =
-    document.getElementById("lightbox-image");
-
-function checkPhoto(src) {
-
-    return new Promise(resolve => {
-
-        const image = new Image();
-
-        image.onload = () => resolve(src);
-        image.onerror = () => resolve(null);
-
-        image.src = src;
-
-    });
+function setText(id, value) {
+    $(id).textContent = value;
 }
 
-async function initializeGallery() {
+function addRow(container, label, value) {
+    const row = document.createElement("div");
+    row.className = "spec-row";
 
-    const results = await Promise.all(
-        photoCandidates.map(checkPhoto)
-    );
+    const left = document.createElement("span");
+    const right = document.createElement("span");
 
-    photos = results.filter(Boolean);
+    left.textContent = label;
+    right.textContent = display(value);
 
-    if (!photos.length) {
-        counter.textContent = "Photos unavailable";
-        return;
-    }
+    row.append(left, right);
+    container.appendChild(row);
+}
 
-    thumbnails.innerHTML = "";
+function addOption(label, value, total = false) {
+    const row = document.createElement("tr");
 
-    photos.forEach((photo,index) => {
+    if (total) row.className = "total-row";
 
-        const button = document.createElement("button");
+    const left = document.createElement("td");
+    const right = document.createElement("td");
 
-        button.className = "thumbnail";
+    left.textContent = label;
+    right.textContent = money(value);
 
-        button.setAttribute(
-            "aria-label",
-            "View photo " + (index + 1)
-        );
-
-        const image = document.createElement("img");
-
-        image.src = photo;
-
-        image.alt =
-            "Corvette Z06 photo " + (index + 1);
-
-        button.appendChild(image);
-
-        button.addEventListener("click", () => {
-            showPhoto(index);
-        });
-
-        thumbnails.appendChild(button);
-
-    });
-
-    showPhoto(0);
+    row.append(left, right);
+    $("factoryOptions").appendChild(row);
 }
 
 function showPhoto(index) {
-
     if (!photos.length) return;
 
     currentPhoto =
         (index + photos.length) % photos.length;
 
-    mainPhoto.src = photos[currentPhoto];
+    $("mainPhoto").src = photos[currentPhoto];
 
-    lightboxImage.src = photos[currentPhoto];
+    setText(
+        "photoCounter",
+        `${currentPhoto + 1} / ${photos.length}`
+    );
 
-    counter.textContent =
-        (currentPhoto + 1) + " / " + photos.length;
-
-    document.querySelectorAll(".thumbnail")
-        .forEach((thumbnail,i) => {
-
-            thumbnail.classList.toggle(
+    document.querySelectorAll(".thumbnails button")
+        .forEach((button, i) => {
+            button.classList.toggle(
                 "active",
                 i === currentPhoto
             );
-
         });
 }
 
-function nextPhoto() {
-    showPhoto(currentPhoto + 1);
-}
+function openLightbox(src) {
+    if (!src) return;
 
-function previousPhoto() {
-    showPhoto(currentPhoto - 1);
-}
-
-function openLightbox() {
-
-    if (!photos.length) return;
-
-    lightboxImage.src = photos[currentPhoto];
-
-    lightbox.classList.add("open");
-
+    $("lightboxImage").src = src;
+    $("lightbox").classList.add("open");
     document.body.style.overflow = "hidden";
-
-    document.getElementById("close-lightbox").focus();
+    $("closeLightbox").focus();
 }
 
 function closeLightbox() {
-
-    lightbox.classList.remove("open");
-
+    $("lightbox").classList.remove("open");
     document.body.style.overflow = "";
-
-    document.getElementById("expand").focus();
 }
 
-document.getElementById("next")
-    .addEventListener("click",nextPhoto);
+function renderVehicle(v) {
 
-document.getElementById("prev")
-    .addEventListener("click",previousPhoto);
+    const title =
+        [v.year, v.make, v.model, v.trim, v.trimLevel]
+        .filter(Boolean).join(" ");
 
-document.getElementById("lightbox-next")
-    .addEventListener("click",nextPhoto);
+    document.title = title + " | APEX Auto Collection";
 
-document.getElementById("lightbox-prev")
-    .addEventListener("click",previousPhoto);
+    setText("vehicleTitle", title);
+    setText("vehicleStatus", v.status || "Contact Owner");
+    setText("vehicleColor", display(v.color));
+    setText("vehicleLocation", display(v.location));
+    setText("vehiclePrice", money(v.price));
 
-document.getElementById("expand")
-    .addEventListener("click",openLightbox);
+    setText(
+        "vehicleMsrp",
+        v.msrp != null
+            ? "Original MSRP: " + money(v.msrp)
+            : ""
+    );
 
-mainPhoto.addEventListener(
-    "click",
-    openLightbox
-);
+    if (v.msrp > 0 && v.price != null && v.price < v.msrp) {
+        const difference = v.msrp - v.price;
+        const percent = (difference / v.msrp * 100).toFixed(1);
 
-document.getElementById("close-lightbox")
-    .addEventListener("click",closeLightbox);
-
-lightbox.addEventListener("click",event => {
-
-    if (event.target === lightbox) {
-        closeLightbox();
+        setText(
+            "vehicleSavings",
+            `${money(difference)} below original MSRP (${percent}%)`
+        );
     }
 
+    const mileage = v.mileage == null
+        ? null
+        : Number(v.mileage).toLocaleString("en-US") + " mi";
+
+    const specs = [
+        ["Year", v.year],
+        ["Make", v.make],
+        ["Model", [v.model, v.trim].filter(Boolean).join(" ")],
+        ["Trim Level", v.trimLevel],
+        ["Body Style", v.bodyStyle],
+        ["Mileage", mileage],
+        ["Exterior", v.color],
+        ["Interior", v.interior],
+        ["Engine", v.engine],
+        ["Transmission", v.transmission],
+        ["Drivetrain", v.drivetrain],
+        ["VIN", v.vin]
+    ];
+
+    specs.forEach(([label, value]) =>
+        addRow($("vehicleSpecs"), label, value)
+    );
+
+    photos = Array.isArray(v.photos) && v.photos.length
+        ? v.photos
+        : v.image ? [v.image] : [];
+
+    photos.forEach((src, index) => {
+        const button = document.createElement("button");
+        const image = document.createElement("img");
+
+        image.src = src;
+        image.alt = `Vehicle photo ${index + 1}`;
+
+        button.setAttribute(
+            "aria-label",
+            `Show photo ${index + 1}`
+        );
+
+        button.appendChild(image);
+        button.addEventListener("click", () => showPhoto(index));
+
+        $("thumbnails").appendChild(button);
+    });
+
+    showPhoto(0);
+
+    const stats = [
+        [v.horsepower, "HORSEPOWER"],
+        [v.torque, "TORQUE"],
+        [v.redline ? Number(v.redline).toLocaleString() : null,
+         "RPM REDLINE"],
+        [v.drivetrain, "DRIVETRAIN"]
+    ];
+
+    stats.forEach(([value, label]) => {
+        if (value == null) return;
+
+        const box = document.createElement("div");
+        box.className = "stat";
+
+        const strong = document.createElement("strong");
+        const span = document.createElement("span");
+
+        strong.textContent = value;
+        span.textContent = label;
+
+        box.append(strong, span);
+        $("performanceStats").appendChild(box);
+    });
+
+    setText(
+        "vehicleDescription",
+        v.description || title
+    );
+
+    const options = Array.isArray(v.factoryOptions)
+        ? v.factoryOptions : [];
+
+    if (v.basePrice != null) {
+        addOption("Base MSRP", v.basePrice);
+    }
+
+    options.forEach(option =>
+        addOption(option.name, option.price)
+    );
+
+    if (v.totalOptions != null) {
+        addOption("Total Factory Options", v.totalOptions, true);
+    }
+
+    if (v.destinationCharge != null) {
+        addOption("Destination Charge", v.destinationCharge);
+    }
+
+    if (v.msrp != null) {
+        addOption("Original Total MSRP", v.msrp, true);
+    }
+
+    const equipment = Array.isArray(v.equipment)
+        ? v.equipment : [];
+
+    equipment.forEach(item => {
+        const box = document.createElement("div");
+        box.className = "equipment-item";
+        box.textContent = item;
+        $("equipment").appendChild(box);
+    });
+
+    $("equipmentSection").hidden = !equipment.length;
+
+    if (v.buildSheet) {
+        $("buildSheetImage").src = v.buildSheet;
+        $("downloadBuildSheet").href = v.buildSheet;
+
+        $("viewBuildSheet").onclick =
+            () => openLightbox(v.buildSheet);
+
+        $("buildSheetImage").onclick =
+            () => openLightbox(v.buildSheet);
+    } else {
+        $("buildSheetSection").hidden = true;
+    }
+
+    const history = [
+        ["Modifications", v.modifications],
+        ["Accident History", v.accidentHistory],
+        ["Service History", v.serviceHistory],
+        ["Previous Owners", v.ownerCount],
+        ["Title Status", v.titleStatus]
+    ];
+
+    history.forEach(([label, value]) =>
+        addRow($("vehicleHistory"), label, value)
+    );
+
+    $("loading").hidden = true;
+    $("vehicleContent").hidden = false;
+}
+
+$("prevPhoto").onclick = () =>
+    showPhoto(currentPhoto - 1);
+
+$("nextPhoto").onclick = () =>
+    showPhoto(currentPhoto + 1);
+
+$("fullScreen").onclick = () =>
+    openLightbox(photos[currentPhoto]);
+
+$("mainPhoto").onclick = () =>
+    openLightbox(photos[currentPhoto]);
+
+$("closeLightbox").onclick = closeLightbox;
+
+$("lightbox").addEventListener("click", event => {
+    if (event.target === $("lightbox")) closeLightbox();
 });
 
-document.addEventListener("keydown",event => {
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeLightbox();
 
-    if (!lightbox.classList.contains("open")) {
-        return;
+    if (!$("lightbox").classList.contains("open")) {
+        if (event.key === "ArrowLeft") showPhoto(currentPhoto - 1);
+        if (event.key === "ArrowRight") showPhoto(currentPhoto + 1);
     }
-
-    if (event.key === "Escape") {
-        closeLightbox();
-    }
-
-    if (event.key === "ArrowRight") {
-        nextPhoto();
-    }
-
-    if (event.key === "ArrowLeft") {
-        previousPhoto();
-    }
-
 });
 
-initializeGallery();
+async function loadVehicle() {
+    try {
+        const response = await fetch("inventory.json", {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to load inventory");
+        }
+
+        const inventory = await response.json();
+
+        if (!Array.isArray(inventory) || !inventory.length) {
+            throw new Error("Inventory is empty");
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+
+        const vehicle = id
+            ? inventory.find(item => item.id === id)
+            : inventory.find(item => item.featured) || inventory[0];
+
+        if (!vehicle) {
+            throw new Error("Vehicle not found");
+        }
+
+        renderVehicle(vehicle);
+
+    } catch (error) {
+        console.error(error);
+        setText(
+            "loading",
+            "Vehicle information is currently unavailable. Please return to inventory and try again."
+        );
+    }
+}
+
+loadVehicle();
 
 </script>
 
 </body>
-</html>v
+</html>
