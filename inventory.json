@@ -6,28 +6,109 @@
     "model": "Corvette",
     "trim": "Z06",
     "trimLevel": "3LZ",
+    "bodyStyle": "Coupe",
+    "category": "Performance",
     "price": 115000,
     "mileage": 13700,
+    "msrp": 147680,
+    "basePrice": 123650,
+    "totalOptions": 22335,
+    "destinationCharge": 1695,
     "vin": "1G1YF2D3XR5606125",
     "color": "Cacti Green",
-    "interior": "Saddle Tan",
+    "exteriorCode": "GVR",
+    "interior": "Natural",
+    "interiorCode": "HTG",
     "engine": "5.5L LT6 V8",
     "horsepower": "670 HP",
     "torque": "460 lb-ft",
+    "redline": 8600,
     "transmission": "8-Speed DCT",
     "drivetrain": "RWD",
     "location": "Southern California",
     "status": "Available",
     "featured": true,
     "options": [
-      "3LZ Premium Trim",
-      "Z07 Performance Package"
+      "3LZ Preferred Equipment Group",
+      "Z07 Performance Package",
+      "Rear Spoiler",
+      "Jake C8.R Graphics Package",
+      "Carbon Fiber and Sueded Microfiber Steering Wheel",
+      "Aluminum Wheels",
+      "Natural Seat Belts",
+      "Jake Logo Wheel Center Caps",
+      "Front License Plate Bracket"
     ],
+    "factoryOptions": [
+      {
+        "name": "Z07 Performance Package",
+        "price": 8995
+      },
+      {
+        "name": "Rear Spoiler",
+        "price": 10495
+      },
+      {
+        "name": "Jake C8.R Graphics Package",
+        "price": 895
+      },
+      {
+        "name": "Carbon Fiber and Sueded Microfiber Steering Wheel",
+        "price": 695
+      },
+      {
+        "name": "Aluminum Wheels",
+        "price": 495
+      },
+      {
+        "name": "Natural Seat Belts",
+        "price": 495
+      },
+      {
+        "name": "Jake Logo Wheel Center Caps",
+        "price": 250
+      },
+      {
+        "name": "Front License Plate Bracket",
+        "price": 15
+      }
+    ],
+    "equipment": [
+      "Bose Performance Series 14-Speaker Sound System",
+      "Custom Leather Wrapped Interior Package",
+      "Sueded Microfiber-Wrapped Upper Interior Trim Package",
+      "Carbon Flash Exterior Badge Package",
+      "Memory Driver and Passenger Convenience Package",
+      "Heated and Ventilated Front Seats",
+      "Head-Up Display",
+      "Power Driver and Passenger Seats",
+      "Adjustable Lumbar Support",
+      "Removable Targa Roof",
+      "Active Suspension",
+      "Apple CarPlay",
+      "Android Auto",
+      "Navigation System",
+      "Bluetooth Connectivity",
+      "Wireless Charging",
+      "Remote Engine Start",
+      "Keyless Entry and Start",
+      "Blind Spot Monitor",
+      "Rear Cross-Traffic Alert",
+      "Rear Parking Aid",
+      "Lane Keeping Assist",
+      "Forward Collision Warning",
+      "Backup Camera",
+      "Heated Power Folding Mirrors",
+      "Multi-Zone Climate Control"
+    ],
+    "description": "2024 Chevrolet Corvette Z06 Coupe 3LZ finished in Cacti Green over a Natural interior. Equipped from the factory with the Z07 Performance Package and $22,335 in listed factory options. Powered by a naturally aspirated 5.5-liter LT6 flat-plane crank V8 producing 670 horsepower, paired with an 8-speed dual-clutch transmission. Original MSRP of $147,680 as reported on the vehicle build sheet. Offered as a private party sale in Southern California.",
     "modifications": null,
     "accidentHistory": null,
     "serviceHistory": null,
     "ownerCount": null,
     "titleStatus": null,
+    "buildSheet": "images/z06-build-sheet.jpg",
+    "buildSheetType": "Vehicle Build Sheet",
     "image": "images/z06-front.jpg",
     "heroImage": "images/z06-hero.jpg",
     "photos": [
