@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory | APEX Auto Collection</title>
+
+<style>
+:root {
+    --accent: #96cf38;
+    --background: #101010;
+    --panel: #191b1c;
+    --muted: #a5a5a5;
+    --border: #303030;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 6%;
+    border-bottom: 1px solid var(--border);
+    background: #111;
+    gap: 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.logo-main {
+    font-size: 36px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -3px;
+}
+
+.logo-main span {
+    color: var(--accent);
+}
+
+.logo-sub {
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    font-size: 14px;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--accent);
+}
+
+.seller {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.hero {
+    padding: 65px 6%;
+    background: linear-gradient(110deg, #202321, #101010);
+    border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 78px);
+    font-style: italic;
+    margin: 18px 0;
+    letter-spacing: -2px;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+.container {
+    padding: 40px 6% 80px;
+    max-width: 1800px;
+    margin: auto;
+}
+
+.inventory-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 35px;
+}
+
+.filters {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 24px;
+    align-self: start;
+}
+
+.filters h2 {
+    font-size: 20px;
+    margin-top: 0;
+}
+
+.filter-group {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    color: #bbb;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
+}
+
+input, select {
+    width: 100%;
+    background: #111;
+    color: #fff;
+    border: 1px solid #3a3a3a;
+    padding: 13px;
+    font-size: 14px;
+    border-radius: 0;
+}
+
+input:focus, select:focus {
+    outline: 1px solid var(--accent);
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.reset {
+    width: 100%;
+    background: transparent;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 13px;
+}
+
+.reset:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.results-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.results-bar p {
+    color: var(--muted);
+}
+
+.results-bar select {
+    width: 210px;
+}
+
+.vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.vehicle-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    transition: border-color .2s, transform .2s;
+}
+
+.vehicle-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+.vehicle-image {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #252525;
+}
+
+.vehicle-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.status {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--accent);
+    color: #111;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 8px 12px;
+}
+
+.status.pending {
+    background: #e4b64c;
+}
+
+.status.sold {
+    background: #777;
+    color: #fff;
+}
+
+.vehicle-info {
+    padding: 24px;
+}
+
+.vehicle-year {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.vehicle-info h2 {
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.trim {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.price {
+    font-size: 26px;
+    font-weight: bold;
+    margin: 22px 0;
+}
+
+.specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+}
+
+.spec-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.spec-value {
+    font-size: 14px;
+}
+
+.details {
+    display: block;
+    text-align: center;
+    background: var(--accent);
+    color: #111;
+    padding: 15px;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.details:hover {
+    background: #b3e65c;
+}
+
+.empty {
+    padding: 70px 20px;
+    text-align: center;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    grid-column: 1 / -1;
+}
+
+footer {
+    padding: 35px 6%;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+@media (max-width: 1000px) {
+    .vehicle-grid {
+        grid-template-columns: 1fr;
+    }
+    .seller {
+        display: none;
+    }
+}
+
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    nav {
+        gap: 22px;
+    }
+
+    .inventory-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 25px 5% 50px;
+    }
+
+    .results-bar {
+        flex-wrap: wrap;
+    }
+
+    .results-bar select {
+        width: 100%;
+    }
+
+    .hero {
+        padding: 40px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">
+        <div class="logo-main">APE<span>X</span></div>
+        <div class="logo-sub">AUTO COLLECTION</div>
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="inventory.html" class="active">Inventory</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <div class="seller">PRIVATE SELLER</div>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">APEX / THE COLLECTION</div>
+    <h1>OUR INVENTORY.</h1>
+    <p>
+        Explore our private collection of performance
+        automobiles. Enthusiast owned. Performance focused.
+    </p>
+</section>
+
+<main class="container">
+
+<div class="inventory-layout">
+
+<aside class="filters">
+
+    <h2>FILTER VEHICLES</h2>
+
+    <div class="filter-group">
+        <label for="search">Search</label>
+        <input id="search" type="search"
+        placeholder="Search vehicles...">
+    </div>
+
+    <div class="filter-group">
+        <label for="make">Make</label>
+        <select id="make">
+            <option value="">All Makes</option>
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label for="model">Model</label>
+        <select id="model">
+            <option value="">All Models</option>
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label for="year">Year</label>
+        <select id="year">
+            <option value="">All Years</option>
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label for="price">Maximum Price</label>
+        <select id="price">
+            <option value="">Any Price</option>
+            <option value="50000">$50,000</option>
+            <option value="100000">$100,000</option>
+            <option value="150000">$150,000</option>
+            <option value="200000">$200,000</option>
+            <option value="300000">$300,000</option>
+            <option value="500000">$500,000</option>
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label for="mileage">Maximum Mileage</label>
+        <select id="mileage">
+            <option value="">Any Mileage</option>
+            <option value="5000">5,000 miles</option>
+            <option value="10000">10,000 miles</option>
+            <option value="25000">25,000 miles</option>
+            <option value="50000">50,000 miles</option>
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label for="status">Availability</label>
+        <select id="status">
+            <option value="">All Vehicles</option>
+            <option value="Available">Available</option>
+            <option value="Pending">Pending</option>
+            <option value="Sold">Sold</option>
+        </select>
+    </div>
+
+    <button class="reset" id="reset">
+        RESET FILTERS
+    </button>
+
+</aside>
+
+<section>
+
+    <div class="results-bar">
+        <p id="result-count" aria-live="polite"></p>
+
+        <select id="sort" aria-label="Sort vehicles">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="year-new">Year: Newest First</option>
+            <option value="year-old">Year: Oldest First</option>
+            <option value="mileage-low">Mileage: Low to High</option>
+        </select>
+    </div>
+
+    <div class="vehicle-grid" id="vehicle-grid"></div>
+
+</section>
+
+</div>
+
+</main>
+
+<footer>
+    <strong>APEX AUTO COLLECTION</strong>
+    <p>Private automotive collection | Southern California</p>
+    <p>Independent private seller. Not a licensed dealership.</p>
+    <p>&copy; 2026 APEX Auto Collection.</p>
+</footer>
+
+<script>
+
+const vehicles = [
+    {
+        id: "2024-corvette-z06",
+        year: 2024,
+        make: "Chevrolet",
+        model: "Corvette",
+        trim: "Z06",
+        price: null,
+        mileage: null,
+        color: "Cacti Green",
+        engine: "5.5L LT6 V8",
+        horsepower: "670 HP",
+        transmission: "8-Speed DCT",
+        status: "Available",
+        image: "images/z06-front.jpg"
+    }
+];
+
+const filterIds = [
+    "search", "make", "model", "year",
+    "price", "mileage", "status", "sort"
+];
+
+function value(id) {
+    return document.getElementById(id).value;
+}
+
+function addOptions(id, items) {
+    const select = document.getElementById(id);
+
+    [...new Set(items)].forEach(item => {
+        const option = document.createElement("option");
+        option.value = item;
+        option.textContent = item;
+        select.appendChild(option);
+    });
+}
+
+addOptions("make", vehicles.map(v => v.make));
+addOptions("model", vehicles.map(v => v.model));
+addOptions("year", vehicles.map(v => v.year));
+
+function formatPrice(price) {
+    if (price === null) return "Price on Request";
+
+    return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 0
+    }).format(price);
+}
+
+function compareNullable(a, b, descending = false) {
+    if (a === null && b === null) return 0;
+    if (a === null) return 1;
+    if (b === null) return -1;
+    return descending ? b - a : a - b;
+}
+
+function renderVehicles() {
+
+    const query = value("search").toLowerCase().trim();
+
+    let filtered = vehicles.filter(v => {
+
+        const text = [
+            v.year, v.make, v.model,
+            v.trim, v.color, v.engine
+        ].join(" ").toLowerCase();
+
+        return (
+            text.includes(query) &&
+            (!value("make") || v.make === value("make")) &&
+            (!value("model") || v.model === value("model")) &&
+            (!value("year") || v.year === Number(value("year"))) &&
+            (!value("price") ||
+                (v.price !== null &&
+                v.price <= Number(value("price")))) &&
+            (!value("mileage") ||
+                (v.mileage !== null &&
+                v.mileage <= Number(value("mileage")))) &&
+            (!value("status") || v.status === value("status"))
+        );
+    });
+
+    switch (value("sort")) {
+        case "price-low":
+            filtered.sort((a,b) =>
+                compareNullable(a.price,b.price));
+            break;
+
+        case "price-high":
+            filtered.sort((a,b) =>
+                compareNullable(a.price,b.price,true));
+            break;
+
+        case "year-new":
+            filtered.sort((a,b) => b.year-a.year);
+            break;
+
+        case "year-old":
+            filtered.sort((a,b) => a.year-b.year);
+            break;
+
+        case "mileage-low":
+            filtered.sort((a,b) =>
+                compareNullable(a.mileage,b.mileage));
+            break;
+    }
+
+    document.getElementById("result-count").textContent =
+        filtered.length +
+        (filtered.length === 1 ? " Vehicle Found" : " Vehicles Found");
+
+    const grid = document.getElementById("vehicle-grid");
+
+    if (!filtered.length) {
+        grid.innerHTML = `
+            <div class="empty">
+                <h2>No Vehicles Found</h2>
+                <p>Try adjusting your search or filters.</p>
+            </div>
+        `;
+        return;
+    }
+
+    grid.innerHTML = filtered.map(v => `
+        <article class="vehicle-card">
+
+            <div class="vehicle-image">
+                <img src="${v.image}"
+                     alt="${v.year} ${v.make} ${v.model} ${v.trim}">
+
+                <span class="status ${v.status.toLowerCase()}">
+                    ${v.status.toUpperCase()}
+                </span>
+            </div>
+
+            <div class="vehicle-info">
+
+                <div class="vehicle-year">
+                    ${v.year} / PERFORMANCE
+                </div>
+
+                <h2>${v.make} ${v.model} ${v.trim}</h2>
+
+                <div class="trim">${v.color}</div>
+
+                <div class="price">${formatPrice(v.price)}</div>
+
+                <div class="specs">
+
+                    <div>
+                        <div class="spec-label">Mileage</div>
+                        <div class="spec-value">
+                            ${v.mileage === null
+                                ? "Contact Owner"
+                                : v.mileage.toLocaleString() + " mi"}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="spec-label">Engine</div>
+                        <div class="spec-value">${v.engine}</div>
+                    </div>
+
+                    <div>
+                        <div class="spec-label">Power</div>
+                        <div class="spec-value">${v.horsepower}</div>
+                    </div>
+
+                    <div>
+                        <div class="spec-label">Transmission</div>
+                        <div class="spec-value">${v.transmission}</div>
+                    </div>
+
+                </div>
+
+                <a class="details" href="index.html#contact">
+                    CONTACT OWNER &rarr;
+                </a>
+
+            </div>
+
+        </article>
+    `).join("");
+}
+
+filterIds.forEach(id => {
+    document.getElementById(id)
+        .addEventListener("input", renderVehicles);
+});
+
+document.getElementById("reset")
+    .addEventListener("click", () => {
+
+        filterIds.forEach(id => {
+            document.getElementById(id).value =
+                id === "sort" ? "featured" : "";
+        });
+
+        renderVehicles();
+    });
+
+renderVehicles();
+
+</script>
+
+</body>
+</html>
