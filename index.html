@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX Auto Collection</title>
+<style>
+:root {
+  --green: #96cf38;
+  --black: #101010;
+  --panel: #191b1c;
+  --muted: #a5a5a5;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--black);
+  color: #f5f5f5;
+  font-family: Arial, Helvetica, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 24px 6%;
+  border-bottom: 1px solid #292929;
+}
+.logo {
+  font-size: 36px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -2px;
+}
+.logo span { color: var(--green); }
+.brand {
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-left: 12px;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  font-size: 14px;
+}
+nav a:hover { color: var(--green); }
+.seller {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  padding: 70px 6%;
+  background:
+    linear-gradient(90deg, #101010 5%, #101010b0 40%, transparent),
+    url('images/z06-hero.jpg') center right / cover;
+}
+.hero-content { max-width: 650px; }
+.eyebrow {
+  color: var(--green);
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+h1 {
+  font-size: clamp(42px, 6vw, 88px);
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -3px;
+  margin: 28px 0;
+}
+.hero p {
+  color: #bcbcbc;
+  max-width: 460px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+.button {
+  display: inline-block;
+  padding: 16px 24px;
+  margin: 12px 8px 0 0;
+  background: var(--green);
+  color: #101010;
+  font-size: 13px;
+  font-weight: bold;
+  border: 1px solid var(--green);
+  cursor: pointer;
+}
+.button:hover { opacity: .85; }
+.outline {
+  background: transparent;
+  color: white;
+  border-color: #777;
+}
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 28px 6%;
+  border-bottom: 1px solid #333;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #bcbcbc;
+  gap: 20px;
+}
+section { padding: 65px 6%; }
+h2 {
+  font-size: 30px;
+  letter-spacing: 2px;
+}
+h2::before {
+  content: '/';
+  color: var(--green);
+  margin-right: 14px;
+}
+.filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+input, select {
+  background: #1b1b1b;
+  color: white;
+  border: 1px solid #444;
+  padding: 14px;
+  font-size: 14px;
+}
+input { flex: 1; min-width: 180px; }
+.vehicle {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  background: var(--panel);
+  border: 1px solid #303030;
+  overflow: hidden;
+}
+.vehicle-photo {
+  min-height: 300px;
+  background: #252525 url('images/z06-front.jpg') center / cover;
+}
+.vehicle-info { padding: 35px; }
+.status {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.vehicle h3 {
+  font-size: 28px;
+  margin: 18px 0;
+}
+.specs {
+  color: var(--muted);
+  line-height: 1.8;
+}
+.price {
+  font-size: 26px;
+  font-weight: bold;
+  margin: 22px 0 8px;
+}
+details {
+  margin-top: 25px;
+  border-top: 1px solid #444;
+  padding-top: 20px;
+}
+summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: bold;
+}
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  padding: 20px 0;
+  color: #ccc;
+}
+.about, .contact {
+  border-top: 1px solid #292929;
+}
+.about p, .contact p {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 800px;
+}
+footer {
+  border-top: 1px solid #333;
+  padding: 30px 6%;
+  color: #888;
+  font-size: 12px;
+}
+[hidden] { display: none !important; }
+@media (max-width: 700px) {
+  header { padding: 20px 5%; }
+  nav { gap: 18px; }
+  .brand { display: block; margin: 5px 0; }
+  .hero {
+    min-height: 520px;
+    background-position: 65% center;
+  }
+  .hero-content { max-width: 100%; }
+  .features { grid-template-columns: repeat(2, 1fr); }
+  .vehicle { grid-template-columns: 1fr; }
+  .vehicle-photo { min-height: 240px; }
+  .vehicle-info { padding: 24px; }
+  section { padding: 40px 5%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#home">
+    <span class="logo">APE<span>X</span></span>
+    <span class="brand">AUTO COLLECTION</span>
+  </a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#inventory">Inventory</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <span class="seller">Private Seller</span>
+</header>
+
+<main>
+  <div class="hero" id="home">
+    <div class="hero-content">
+      <div class="eyebrow">
+        PERFORMANCE / EXOTICS / ENTHUSIAST CARS
+      </div>
+      <h1>CURATED<br>PERFORMANCE.</h1>
+      <p>
+        A private automotive collection for drivers
+        who appreciate performance, design,
+        and the art of driving.
+      </p>
+      <a class="button" href="#inventory">
+        VIEW INVENTORY &rarr;
+      </a>
+      <a class="button outline" href="#about">
+        ABOUT THE COLLECTION
+      </a>
+    </div>
+  </div>
+
+  <div class="features">
+    <span>PERFORMANCE FOCUSED</span>
+    <span>ENTHUSIAST OWNED</span>
+    <span>DIRECT PRIVATE SALE</span>
+    <span>SOUTHERN CALIFORNIA</span>
+  </div>
+
+  <section id="inventory">
+    <h2>CURRENT INVENTORY</h2>
+
+    <div class="filters">
+      <input id="search" type="search"
+        aria-label="Search vehicles"
+        placeholder="Search vehicles...">
+      <select id="make" aria-label="Vehicle make">
+        <option value="">All Makes</option>
+        <option value="chevrolet">Chevrolet</option>
+      </select>
+      <select id="year" aria-label="Model year">
+        <option value="">All Years</option>
+        <option value="2024">2024</option>
+      </select>
+    </div>
+
+    <p id="count" class="specs">1 vehicle available</p>
+
+    <article class="vehicle"
+      data-make="chevrolet" data-year="2024">
+      <div class="vehicle-photo" role="img"
+        aria-label="Corvette Z06 vehicle photo area">
+      </div>
+      <div class="vehicle-info">
+        <span class="status">AVAILABLE</span>
+        <h3>2024 Chevrolet Corvette Z06</h3>
+        <p class="specs">
+          Cacti Green | 5.5L LT6 V8 | 670 HP
+        </p>
+        <div class="price">Price coming soon</div>
+        <p class="specs">Southern California</p>
+
+        <details>
+          <summary>VIEW VEHICLE DETAILS</summary>
+          <div class="details-grid">
+            <span>Year: 2024</span>
+            <span>Make: Chevrolet</span>
+            <span>Model: Corvette Z06</span>
+            <span>Exterior: Cacti Green</span>
+            <span>Engine: 5.5L V8</span>
+            <span>Power: 670 HP</span>
+            <span>Mileage: Coming soon</span>
+            <span>VIN: Coming soon</span>
+          </div>
+        </details>
+
+        <a class="button outline" href="#contact">
+          CONTACT OWNER &rarr;
+        </a>
+      </div>
+    </article>
+
+    <p id="empty" hidden>No matching vehicles found.</p>
+  </section>
+
+  <section id="about" class="about">
+    <h2>ABOUT THE COLLECTION</h2>
+    <p>
+      APEX Auto Collection is a private vehicle
+      showcase dedicated to automotive enthusiasts
+      and exceptional performance cars.
+    </p>
+    <p>
+      Vehicles are offered directly by their private
+      owner. We are not a licensed automobile dealership.
+    </p>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>CONTACT</h2>
+    <p>
+      Interested in a vehicle? Contact the private
+      owner for additional information or to arrange
+      an appointment.
+    </p>
+    <p>Location: Southern California</p>
+    <p>Contact information coming soon.</p>
+  </section>
+</main>
+
+<footer>
+  &copy; 2026 APEX Auto Collection.
+  Private vehicle showcase.
+</footer>
+
+<script>
+const search = document.getElementById('search');
+const make = document.getElementById('make');
+const year = document.getElementById('year');
+
+function filterVehicles() {
+  let count = 0;
+  document.querySelectorAll('.vehicle').forEach(car => {
+    const matches =
+      car.textContent.toLowerCase()
+        .includes(search.value.trim().toLowerCase()) &&
+      (!make.value || car.dataset.make === make.value) &&
+      (!year.value || car.dataset.year === year.value);
+    car.hidden = !matches;
+    if (matches) count++;
+  });
+  document.getElementById('count').textContent =
+    count + (count === 1 ? ' vehicle' : ' vehicles') +
+    ' available';
+  document.getElementById('empty').hidden = count !== 0;
+}
+
+search.addEventListener('input', filterVehicles);
+make.addEventListener('change', filterVehicles);
+year.addEventListener('change', filterVehicles);
+</script>
+
+</body>
+</html>
