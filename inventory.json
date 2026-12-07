@@ -1,0 +1,39 @@
+[
+  {
+    "id": "2024-corvette-z06",
+    "year": 2024,
+    "make": "Chevrolet",
+    "model": "Corvette",
+    "trim": "Z06",
+    "trimLevel": "3LZ",
+    "price": 115000,
+    "mileage": 13700,
+    "vin": "1G1YF2D3XR5606125",
+    "color": "Cacti Green",
+    "interior": "Saddle Tan",
+    "engine": "5.5L LT6 V8",
+    "horsepower": "670 HP",
+    "torque": "460 lb-ft",
+    "transmission": "8-Speed DCT",
+    "drivetrain": "RWD",
+    "location": "Southern California",
+    "status": "Available",
+    "featured": true,
+    "options": [
+      "3LZ Premium Trim",
+      "Z07 Performance Package"
+    ],
+    "modifications": null,
+    "accidentHistory": null,
+    "serviceHistory": null,
+    "ownerCount": null,
+    "titleStatus": null,
+    "image": "images/z06-front.jpg",
+    "heroImage": "images/z06-hero.jpg",
+    "photos": [
+      "images/z06-front.jpg",
+      "images/z06-hero.jpg",
+      "images/z06-rear.jpg"
+    ]
+  }
+]
